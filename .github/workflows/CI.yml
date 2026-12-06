@@ -6,32 +6,22 @@ on:
   pull_request:
 
 jobs:
-  backend-lint:
+  lint: 
     runs-on: ubuntu-latest
+    strategy: 
+      fail-fast: false
+      matrix:
+        project: [backend, frontend]
     defaults:
       run:
-        working-directory: backend
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: backend/package-lock.json
-      - run: npm ci
-      - run: npm run lint
+        working-directory: ${{matrix.project}}/package-lock.json
 
-  frontend-lint:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: frontend/package-lock.json
+          cache-dependency-path: ${{ matrix.project }}
       - run: npm ci
       - run: npm run lint
