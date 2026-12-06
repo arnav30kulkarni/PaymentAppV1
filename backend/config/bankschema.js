@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-const User=require("./userschema");
+require("./userschema");
 
 const bankSchema = new mongoose.Schema({
     userId:{

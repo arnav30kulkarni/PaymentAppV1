@@ -1,9 +1,8 @@
 //dependencies
 const express=require('express');
-const dotenv=require("dotenv").config();
+require("dotenv").config();
 const mainRouter=require("./routes/mainRouter");
 const connectDb=require("./config/connectDb");
-const jwt=require("jsonwebtoken");
 const cors=require("cors");
 
 const app=express();
